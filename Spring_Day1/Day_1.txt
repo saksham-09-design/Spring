@@ -1,0 +1,64 @@
+1.IOC:Inverion of Control-
+		Traditional java prog:developer will create objs. ClassA aobj=new ClassA();
+		creation & management of lifecycle of objs ->spring framework->ApplicationContext->manage beans
+2.DI:Dependency Injection-class A{ obj of class B}->remove tight coupling-decoupling
+ 
+Dependency: spring core
+		spring-context
+ 
+Can have n-configuration files(bean.xml,bean2.xml,beansample.xml,abx.xml,...........)
+ 
+Bean Scopes:
+	Singleton-default
+	prototype
+ 
+Bean Initialization:
+	eager-default
+	lazy-init
+ 
+Bean Lifecycle:
+		init-method
+		destroy-method
+ 
+ 
+Using Annotations:
+		Component
+		Service
+		Repository
+ 
+ 
+DEPENDENCY INJECTION:
+=====================
+Passing values to dependencies
+class Student:
+		name
+		id
+Assign values=name,id
+ 
+1->using setter injection
+2->using constructor injection(cons-args)
+ 
+@Component
+class Meassge{
+ 
+@Value("hi ----------")
+string name
+ 
+ 
+DI using Collection:
+		list
+		map
+		set
+ 
+ 
+Autowire:
+ 
+a)setter :
+	 byType-(only 1 dependency bean )
+	 byName(more than 1 depedency bean ->1 bean-id must match dependecy name)
+ 
+b)constructor-need parameterized cons
+	       autowire="constructor"
+                id name shd be same
+ 
+Autowire->Using Annotations: <context:annotation-config></context:annotation-config>  

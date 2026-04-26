@@ -1,0 +1,71 @@
+AOP & HIBERNATE:
+===============
+ 
+AOP:
+===
+Aspect Oriented Prgming
+ 
+Company->many depts=>HR,Finance,IT,Admin=>security checks ->apply it 1 central place
+ 
+Logics->logging,security,transaction is repeated in many places
+ 
+AOP=>way to organize your code better by separating common functionalities that are used in many places.
+separate cross-cutting concerns frm main buss logic
+ 
+Main Terms:
+===========
+ 
+Aspect->The cross cutting concern(eg:logging)-><aop:aspect> with bean paymentpal
+Join Point->A point in prgm execution
+Advice->The action to take(before,after)
+pointcut->(expression that selects join pts)->execution(do payment())
+weaving->process of applying aspects
+ 
+ 
+Dependencies:spring core,spring context,aspectjweaver
+ 
+ 
+HIBERNATE:
+=========
+ 
+JDBC->Connection,ResultSet,Statement,PreparedStatement
+database,localhost,uname,pwd
+ 
+Disadvantages:
+=============
+Too much boilerplate code.
+hard to maintain
+manual mapping b/w objs& table
+ 
+ 
+Java class<->Hiberante<->Database table
+Student:<=>Hiberante<=>Student
+id			id
+name			name
+grade			grade
+ 
+ 
+ORM->maps java class to database tables
+ 
+STEPS TO DO THIS:
+================
+1.Create Entity:
+		Product:
+			p_id :int
+			p_name:String
+			p_price:double
+ 
+2.Create a database in MySQL:mystore
+3.create hiberanate.cfg.xml
+4.entity class mapping using annotation:entity,tablr,column,Id
+5.creating hiberante session
+ 
+ 
+pom.xml:
+======
+mysqlconnectorjar
+hibernate
+ 
+ 
+commit->make changes permanent
+ 

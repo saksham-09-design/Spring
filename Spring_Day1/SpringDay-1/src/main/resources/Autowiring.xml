@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context" xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"> <!-- bean definitions here -->
+
+    <!--Auto Wiring BY TYPE-->
+    <bean class="org.example.AClass" name="aClass" id="a1"/>
+    <bean class="org.example.AChild" name="aChild" autowire="byType"/>
+
+<!--    AUTOWIRING BY NAME-->
+    <bean class="org.example.BClass" name="bClass" id="bObj"/>
+    <bean class="org.example.BClass" name="bClass2" id="id1"/>
+    <bean class="org.example.BChild" name="bChild" autowire="byName"/>
+
+<!--    AUTOWIRING USING ANNOTATIONS-->
+    <context:annotation-config/>
+    <bean class="org.example.CClass" name="cClass"/>
+    <bean class="org.example.CChild" name="cChild"/>
+
+<!--    AUTOWIRING USING CONSTRUCTOR-->
+    <bean class="org.example.DClass" name="dClass"/>
+    <bean class="org.example.DChild" name="dChild" autowire="constructor"/>
+</beans>

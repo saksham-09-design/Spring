@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:aop="http://www.springframework.org/schema/aop" xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd"> <!-- bean definitions here -->
+
+<!--    SIMPLE BEAN CREATION-->
+    <bean class="org.example.paymentops.PaymentOps" id="paymentOps"/>
+                    <!--    1-->
+    <bean class="org.example.paymentpal.PaymentPal" id="paymentPal"/>
+    <bean class="org.example.paymentvalidation.PaymentValidation" id="paymentValidation"/>
+
+
+<!--    USING AOP BY ANNOTATIONS-->
+    <aop:aspectj-autoproxy/>
+
+<!--    ASPECT ORIENTED PROGRAMMING CALLING THE paymentPal METHOD WITHOUT CREATING OBJECT OF-->
+<!--    PaymentPal -->
+    <aop:config>
+                    <!--        1-->
+        <aop:aspect id="pal" ref="paymentPal">
+            <aop:pointcut id="one" expression="execution(void org.example.paymentops.PaymentOps.doPayment(..))"/>
+            <aop:after method="paymentPal" pointcut-ref="one"/>
+        </aop:aspect>
+    </aop:config>
+</beans>

@@ -1,0 +1,7 @@
+When you fill form details->Spring mvc forms
+ 
+Controller->@Controller,@RequestMapping,Model,Model&View
+ 
+user fills form->controller receivedata->Model store it->Controller send model back->views the output
+ 
+@ModelAttribute=>take form input values & bind it to the login obj

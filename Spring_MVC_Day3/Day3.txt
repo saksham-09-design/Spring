@@ -1,0 +1,40 @@
+MVC:
+====
+model		Data/buss objs(eg:Employees,students)
+view		UI(HTML,JSP)
+Controller	connects model & view
+ 
+ 
+web apps->client & server
+ 
+client--------------------------------------server
+  |						|
+  browser            address:URL                server apps
+  apps			IP 
+request  					response
+ 
+Analogy:
+=======
+Waiter-takes order(controller)
+chef-prepare order(model)
+waiter-return food(view)
+ 
+ 
+SPRING MVC FLOW:
+===============
+request->controller->model->view
+ 
+Browser sends request(/hello)
+DispatcherServlet (springs front controller)-catches request
+Controller method run & prepare data
+view-(JSP/HTML)
+Response goes back to browser
+ 
+web.xml:
+========
+dispatcherservlet->front end controller
+spring			sample
+spring-servlet.xml      sample-servlet.xml-->base packages & view resolver
+ 
+Model->bag of data. You tell spring separately which view to use
+ModelAndView->a package contains both data & view

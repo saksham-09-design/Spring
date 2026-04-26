@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context" xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"> <!-- bean definitions here -->
+<!--    SIMPLE BEAN-->
+    <bean class="org.example.Sparrow" name="bird"/>
+
+<!--    SCOPE SINGLETON-SAME MEMORY / PROTOTYPE-DIFFERENT MEMORY-->
+    <bean class="org.example.Car" name="car" scope="prototype"/>
+
+<!--    INITIALISATION LAZY-INIT EAGER(DEFAULT)-->
+    <bean class="org.example.Eager" name="eager"/>
+    <bean class="org.example.LazyInitialization" name="initialization" lazy-init="true"/>
+
+<!--    <import resource="beanTwo.xml"/>-->
+
+<!--    @ANOTATIONS-->
+    <context:component-scan base-package="org.example"/>
+
+<!--    INJECTIONS BY SETTER-->
+    <bean class="org.example.SetterInjection" name="setInj" id="inject">
+        <property name="message" value="Hi I am Injected using setter"/>
+        <property name="num" value="5"/>
+    </bean>
+    <bean class="org.example.UseSetterInjection" name="useSI">
+        <property name="set" ref="inject"/>
+    </bean>
+
+<!--    INJECTIONS BY CONSTRUCTOR-->
+    <bean class="org.example.ConstructorInjection" name="conInj">
+        <constructor-arg value="Hi I am injected using Constructor Injection"/>
+        <constructor-arg value="10"/>
+    </bean>
+</beans>

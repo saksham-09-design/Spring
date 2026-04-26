@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context" xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"> <!-- bean definitions here -->
+
+<!--    INJECTING COLLECTIONS USING SETTERS-->
+    <bean class="org.example.Student" name="student">
+<!--        INJECTING LIST-->
+        <property name="stuNames">
+            <list>
+                <value>Saksham</value>
+                <value>Rahul</value>
+                <value>Sneha</value>
+                <value>Akanksha</value>
+            </list>
+        </property>
+
+<!--        INJECTING SET-->
+        <property name="stuId">
+            <set>
+                <value>1</value>
+                <value>2</value>
+                <value>3</value>
+                <value>4</value>
+                <value>4</value>
+            </set>
+        </property>
+<!--        INJECTING MAP-->
+        <property name="stuMarks">
+            <map>
+                <entry key="Java" value="95"/>
+                <entry key="Flutter" value="90"/>
+                <entry key="Python" value="95"/>
+                <entry key="C++" value="98"/>
+            </map>
+        </property>
+    </bean>
+</beans>
